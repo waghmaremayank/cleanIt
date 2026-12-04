@@ -1,5 +1,8 @@
 import './App.css'
 import Benefits from './Benefits'
+import CleaningServices from './CleaningServices'
+import OurProcess from './OurProcess'
+import Vision from './Vision'
 import Work from './Work'
 import heroImage from './assets/hero-cleaning.jpeg'
 import cardImage from './assets/cleaning-card.jpeg'
@@ -80,6 +83,9 @@ function App() {
       </section>
       <Benefits />
       <Work />
+      <CleaningServices />
+      <Vision />
+      <OurProcess />
     </main>
   )
 }

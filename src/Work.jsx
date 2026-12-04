@@ -35,7 +35,7 @@ function Work() {
       </h2>
       <div className="work-subheading">
         <p>Careful work. Clearer panels.</p>
-        <a className="work-services-link" href="#service-types">
+        <a className="work-services-link" href="#cleaning-services">
           EXPLORE OUR CLEANING SERVICES <span aria-hidden="true">↗</span>
         </a>
       </div>

@@ -1,0 +1,145 @@
+.vision-section {
+  min-height: 500px;
+  padding-bottom: 20px;
+  background: #fff;
+}
+
+.vision-surface {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.vision-eyebrow {
+  position: absolute;
+  top: 56px;
+  left: 40px;
+  margin: 0;
+  color: #b2b2b2;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.vision-content {
+  position: absolute;
+  inset: 0;
+}
+
+.vision-image {
+  position: absolute;
+  top: 112px;
+  left: 40px;
+  display: block;
+  width: 350px;
+  height: 260px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.vision-copy {
+  position: absolute;
+  top: 91px;
+  right: 56px;
+  left: 43.785%;
+}
+
+.vision-copy h2 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: #fff;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+
+.vision-copy p {
+  max-width: 660px;
+  margin: 29px 0 0 4px;
+  color: #b6b6b6;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+@media (max-width: 900px) {
+  .vision-section {
+    min-height: 0;
+  }
+
+  .vision-surface {
+    min-height: 0;
+    padding: 38px 28px 36px;
+  }
+
+  .vision-eyebrow {
+    position: static;
+    margin-bottom: 24px;
+  }
+
+  .vision-content {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 32px;
+  }
+
+  .vision-image {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 35 / 26;
+  }
+
+  .vision-copy {
+    position: static;
+  }
+
+  .vision-copy h2 {
+    font-size: clamp(30px, 5vw, 42px);
+  }
+
+  .vision-copy p {
+    margin: 20px 0 0;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .vision-surface {
+    padding: 30px 20px 28px;
+    border-radius: 17px;
+  }
+
+  .vision-eyebrow {
+    margin-bottom: 20px;
+    font-size: 10px;
+  }
+
+  .vision-content {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .vision-image {
+    max-height: 240px;
+    aspect-ratio: 35 / 26;
+  }
+
+  .vision-copy h2 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .vision-copy p {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
