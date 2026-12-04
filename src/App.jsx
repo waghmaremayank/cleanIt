@@ -1,8 +1,11 @@
 import './App.css'
 import Benefits from './Benefits'
+import CarePackages from './CarePackages'
+import CommonQuestions from './CommonQuestions'
 import CleaningServices from './CleaningServices'
 import OurProcess from './OurProcess'
 import Vision from './Vision'
+import WebsiteNavbar from './WebsiteNavbar'
 import Work from './Work'
 import heroImage from './assets/hero-cleaning.jpeg'
 import cardImage from './assets/cleaning-card.jpeg'
@@ -30,6 +33,7 @@ function ArrowIcon({ diagonal = false }) {
 function App() {
   return (
     <main className="page-shell">
+      <WebsiteNavbar />
       <section className="home-hero" aria-labelledby="hero-title">
         <img
           className="hero-image"
@@ -86,6 +90,8 @@ function App() {
       <CleaningServices />
       <Vision />
       <OurProcess />
+      <CarePackages />
+      <CommonQuestions />
     </main>
   )
 }
