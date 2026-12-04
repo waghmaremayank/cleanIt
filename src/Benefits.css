@@ -1,0 +1,114 @@
+.benefits-section {
+  padding-top: 12px;
+}
+
+.benefits-surface {
+  min-height: 666px;
+  padding: 48px 28px 44px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+.benefits-heading {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: clamp(36px, 3.62vw, 52px);
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -.04em;
+}
+
+.benefits-heading span + span {
+  color: #969696;
+}
+
+.benefits-intro {
+  max-width: 610px;
+  margin: 24px 4px 0;
+  color: #626262;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: clamp(15px, 1.18vw, 17px);
+  line-height: 1.25;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 430px));
+  gap: 16px;
+  margin-top: 92px;
+}
+
+.benefit-card {
+  min-height: 280px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.benefit-number {
+  display: block;
+  color: #9a9a9a;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.benefit-card h3 {
+  margin: 35px 0 0;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.benefit-card p {
+  margin: 17px 0 0;
+  color: #666;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .benefits-surface {
+    min-height: 0;
+    padding: 40px 24px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .benefits-surface {
+    padding: 32px 20px;
+    border-radius: 17px;
+  }
+
+  .benefits-heading {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .benefits-intro {
+    margin: 20px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .benefit-card {
+    min-height: 250px;
+  }
+}

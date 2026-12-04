@@ -1,4 +1,6 @@
 import './App.css'
+import Benefits from './Benefits'
+import Work from './Work'
 import heroImage from './assets/hero-cleaning.jpeg'
 import cardImage from './assets/cleaning-card.jpeg'
 
@@ -76,6 +78,8 @@ function App() {
           </ul>
         </footer>
       </section>
+      <Benefits />
+      <Work />
     </main>
   )
 }
