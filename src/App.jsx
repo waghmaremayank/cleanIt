@@ -1,7 +1,9 @@
+import { useEffect, useRef } from 'react'
 import './App.css'
 import Benefits from './Benefits'
 import CarePackages from './CarePackages'
 import CommonQuestions from './CommonQuestions'
+import Footer from './Footer'
 import CleaningServices from './CleaningServices'
 import OurProcess from './OurProcess'
 import Vision from './Vision'
@@ -9,6 +11,8 @@ import WebsiteNavbar from './WebsiteNavbar'
 import Work from './Work'
 import heroImage from './assets/hero-cleaning.jpeg'
 import cardImage from './assets/cleaning-card.jpeg'
+import knowMoreButtonVideo from './assets/know-more-pattern.mp4'
+import knowMoreButtonArrow from './assets/know-more-arrow-diagonal.svg'
 
 const serviceTypes = [
   'Residential rooftops',
@@ -27,6 +31,56 @@ function ArrowIcon({ diagonal = false }) {
     >
       <path d="M4.5 12h14M12.5 5.5 19 12l-6.5 6.5" />
     </svg>
+  )
+}
+
+function KnowMoreButton() {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncPlayback = () => {
+      if (motionPreference.matches) {
+        video.pause()
+        return
+      }
+
+      video.play().catch((error) => {
+        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+          console.error('Unable to play the Know more button animation.', error)
+        }
+      })
+    }
+
+    syncPlayback()
+    motionPreference.addEventListener('change', syncPlayback)
+
+    return () => {
+      motionPreference.removeEventListener('change', syncPlayback)
+      video.pause()
+    }
+  }, [])
+
+  return (
+    <a className="hero-know-more" href="#service-types">
+      <video
+        ref={videoRef}
+        className="hero-know-more__video"
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex="-1"
+      >
+        <source src={knowMoreButtonVideo} type="video/mp4" />
+      </video>
+      <span className="hero-know-more__label">Know more</span>
+      <span className="hero-know-more__icon" aria-hidden="true">
+        <img src={knowMoreButtonArrow} alt="" />
+      </span>
+    </a>
   )
 }
 
@@ -53,10 +107,7 @@ function App() {
             <br className="desktop-break" /> businesses. Less build-up. More room for
             <br className="desktop-break" /> sunshine.
           </p>
-          <a className="quote-button" href="#service-types">
-            <span>Get a free cleaning quote</span>
-            <ArrowIcon />
-          </a>
+          <KnowMoreButton />
         </div>
 
         <a className="feature-card" href="#service-types">
@@ -92,6 +143,7 @@ function App() {
       <OurProcess />
       <CarePackages />
       <CommonQuestions />
+      <Footer />
     </main>
   )
 }

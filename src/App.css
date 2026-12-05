@@ -59,25 +59,71 @@
   letter-spacing: -.025em;
 }
 
-.quote-button {
-  display: inline-flex;
-  min-height: 47px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
+.hero-know-more {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 204px;
+  height: 49px;
   margin: 26px 0 0 4px;
-  padding: 0 17px;
-  border-radius: 5px;
-  background: #20201e;
-  color: #fff;
-  font-size: 12px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #080808 url('./assets/know-more-pattern.jpg') center / cover no-repeat;
+  color: #545353;
   text-decoration: none;
-  transition: background-color .18s ease, transform .18s ease;
+  transition: transform .18s ease;
 }
 
-.quote-button:hover {
+.hero-know-more__video {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-know-more__label {
+  position: absolute;
+  top: 50%;
+  left: 43px;
+  color: #fefefe;
+  font-family: Inter, var(--font-sans), Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: normal;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.hero-know-more__icon {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9d9d9;
+}
+
+.hero-know-more__icon img {
+  width: 22px;
+  height: auto;
+  overflow: visible;
+  transform: rotate(-45deg);
+  transition: transform .3s ease;
+}
+
+.hero-know-more:hover .hero-know-more__icon img,
+.hero-know-more:focus-visible .hero-know-more__icon img {
+  transform: rotate(0deg);
+}
+
+.hero-know-more:hover,
+.hero-know-more:focus-visible {
   transform: translateY(-2px);
-  background: #383834;
 }
 
 .arrow-icon {
@@ -215,7 +261,7 @@
     font-size: 14px;
   }
 
-  .quote-button {
+  .hero-know-more {
     margin-top: 19px;
   }
 
@@ -306,6 +352,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-know-more__video {
+    display: none;
+  }
+
+  .hero-know-more:hover,
+  .hero-know-more:focus-visible {
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
